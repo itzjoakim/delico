@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  function forceScrollTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  forceScrollTop();
+  document.addEventListener('DOMContentLoaded', forceScrollTop);
+  window.addEventListener('load', forceScrollTop);
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delico | Oyo nde mayi ya Bien</title>
+<meta name="description" content="Delico, l'eau de source embouteillée en République Démocratique du Congo. Pure, contrôlée, disponible partout où vous en avez besoin.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --neutral:#ffffff;
+    --neutral-alt:#f5f7fb;
+    --ink:#0b1730;
+    --ink-soft:#586178;
+    --navy:#002671;
+    --navy-deep:#00133e;
+    --azure:#0c5bfe;
+    --azure-soft:#e8effe;
+    --line:#e5e8f0;
+    --max:1160px;
+    --r-card:28px;
+    --r-media:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  button,input,textarea,select{font-family:inherit;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--neutral);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;}
+  section{position:relative;}
+
+  h1,h2,h3{font-weight:800;letter-spacing:-0.025em;line-height:1.04;}
+  .eyebrow{
+    display:block;margin-bottom:14px;
+    font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--azure);
+  }
+  .eyebrow.on-dark{color:#8fb4ff;}
+
+  /* Buttons + tags */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;flex-shrink:0;
+    padding:16px 30px;border-radius:999px;
+    font-family:inherit;font-weight:700;font-size:15px;white-space:nowrap;
+    transition:background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    cursor:pointer;border:1.5px solid transparent;
+  }
+  .btn-dark{background:var(--navy);color:#fff;}
+  .btn-dark:hover{background:var(--ink);transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,0.6);}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.1);}
+  .btn-outline-dark{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-outline-dark:hover{border-color:var(--ink);}
+  .link-arrow{
+    font-weight:700;font-size:15px;color:var(--ink);
+    border-bottom:1.5px solid var(--line);padding-bottom:2px;
+    transition:border-color 180ms ease, color 180ms ease;
+  }
+  .link-arrow:hover{color:var(--azure);border-color:var(--azure);}
+  .link-arrow.on-dark{color:#fff;border-color:rgba(255,255,255,0.35);}
+  .link-arrow.on-dark:hover{color:#9dc0ff;border-color:#9dc0ff;}
+  .pill-tag{
+    display:inline-flex;align-items:center;
+    padding:8px 16px;border-radius:999px;
+    font-size:12.5px;font-weight:700;letter-spacing:0.02em;
+    background:#fff;color:var(--ink);
+  }
+  .pill-tag.on-light{background:var(--ink);color:#fff;}
+
+  /* INTRO ANIMATION (page load) */
+  @keyframes introFadeDown{
+    from{opacity:0;transform:translateY(-10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes introPop{
+    from{opacity:0;transform:scale(0.85);}
+    to{opacity:1;transform:scale(1);}
+  }
+  @keyframes introFadeUp{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes introCardIn{
+    from{opacity:0;transform:scale(0.96) translateY(10px);}
+    to{opacity:1;transform:scale(1) translateY(0);}
+  }
+  @keyframes introLineUp{
+    from{transform:translateY(110%);}
+    to{transform:translateY(0);}
+  }
+  header.site .brand-mark{animation:introFadeDown 500ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:1.5s;}
+  header.site nav.links a{animation:introFadeDown 500ms cubic-bezier(0.16,1,0.3,1) both;}
+  header.site nav.links a:nth-child(1){animation-delay:1.58s;}
+  header.site nav.links a:nth-child(2){animation-delay:1.65s;}
+  header.site nav.links a:nth-child(3){animation-delay:1.72s;}
+  header.site nav.links a:nth-child(4){animation-delay:1.79s;}
+  header.site nav.links a:nth-child(5){animation-delay:1.86s;}
+  header.site .nav-cta .btn{animation:introPop 550ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:1.9s;}
+  header.site .menu-toggle{animation:introFadeDown 500ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:1.9s;}
+
+  .hero-card{animation:introCardIn 900ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:1.7s;}
+  .hero-card-foot h3{animation:introFadeUp 700ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:2.25s;}
+  .hero-card-foot .btn{animation:introFadeUp 700ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:2.35s;}
+
+  .reveal-line{display:block;overflow:hidden;}
+  .reveal-inner{display:block;animation:introLineUp 900ms cubic-bezier(0.16,1,0.3,1) both;}
+  .reveal-line:nth-child(1) .reveal-inner{animation-delay:1.9s;}
+  .reveal-line:nth-child(2) .reveal-inner{animation-delay:2.02s;}
+
+  .hero p.lede{animation:introFadeUp 700ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:2.35s;}
+  .hero-cta{animation:introFadeUp 700ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:2.45s;}
+
+  .intro-splash{
+    position:fixed;inset:0;z-index:9999;
+    display:flex;align-items:center;justify-content:center;
+    animation:introSplashOut 550ms ease forwards;
+    animation-delay:1.5s;
+  }
+  .intro-splash img{
+    height:96px;width:auto;
+    opacity:0;
+    animation:introSplashLogoIn 500ms cubic-bezier(0.16,1,0.3,1) both;
+    animation-delay:0.15s;
+  }
+  @keyframes introSplashLogoIn{
+    from{opacity:0;transform:scale(0.92);}
+    to{opacity:1;transform:scale(1);}
+  }
+  @keyframes introSplashOut{
+    to{opacity:0;visibility:hidden;}
+  }
+  body.intro-lock{
+    overflow:hidden;
+    animation:introUnlock 0s 1.5s forwards;
+  }
+  @keyframes introUnlock{to{overflow:visible;}}
+
+  @media (prefers-reduced-motion: reduce){
+    header.site .brand-mark,
+    header.site nav.links a,
+    header.site .nav-cta .btn,
+    header.site .menu-toggle,
+    .hero-card,
+    .hero-card-foot h3,
+    .hero-card-foot .btn,
+    .reveal-inner,
+    .hero p.lede,
+    .hero-cta,
+    .catalogue-reveal,
+    .catalogue-reveal-card{
+      animation:none !important;
+      opacity:1 !important;
+      transform:none !important;
+      filter:none !important;
+    }
+    .intro-splash{display:none !important;}
+    body.intro-lock{overflow:visible !important;animation:none !important;}
+  }
+
+  /* NAV */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    width:100%;
+    max-width:var(--max);
+    margin:0 auto;
+    background:rgba(255,255,255,0);
+    border-radius:0 0 24px 24px;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    transform:translateY(0);
+    transition:max-width 350ms ease, background-color 0.5s ease-in-out, box-shadow 0.4s ease, border-radius 0.4s ease, backdrop-filter 0.4s ease, transform 450ms cubic-bezier(0.65,0,0.35,1);
+  }
+  header.site.nav-collapsed{max-width:calc(100vw - 32px);}
+  header.site.nav-hidden{transform:translateY(-130%);}
+  header.site.scrolled{
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(32px) saturate(1.8);
+    -webkit-backdrop-filter:blur(32px) saturate(1.8);
+    box-shadow:0 4px 24px rgba(0,0,0,0.08);
+  }
+  header.site:hover{
+    background:rgba(255,255,255,0.98);
+    box-shadow:0 20px 40px rgba(0,0,0,0.12), 0 6px 16px rgba(0,0,0,0.08);
+  }
+  .nav-scrim{
+    position:fixed;top:0;left:0;right:0;height:100vh;z-index:45;
+    background:linear-gradient(180deg, rgba(11,23,48,0.3) 0%, rgba(11,23,48,0.92) 100%);
+    opacity:0;pointer-events:none;
+    transition:opacity 0.3s ease;
+  }
+  header.site:hover ~ .nav-scrim{opacity:1;}
+  header.site .wrap{padding:0 16px;max-width:none;}
+  .nav-row{position:relative;z-index:41;display:flex;align-items:stretch;justify-content:space-between;gap:32px;height:88px;transition:height 220ms ease;}
+  header.site.scrolled .nav-row{height:70px;}
+  .brand-mark{position:relative;align-self:center;display:block;height:40px;width:auto;margin-left:8px;}
+  .brand-mark img{height:40px;width:auto;transition:opacity 220ms ease;}
+  .brand-mark .logo-navy{position:absolute;top:0;left:0;opacity:0;}
+  header.site.scrolled .brand-mark .logo-navy,
+  header.site:hover .brand-mark .logo-navy{opacity:1;}
+  header.site.scrolled .brand-mark .logo-white,
+  header.site:hover .brand-mark .logo-white{opacity:0;}
+  .nav-cta{align-self:center;}
+  nav.links{display:flex;gap:36px;}
+  nav.links a{
+    display:flex;align-items:center;height:100%;
+    font-size:14.5px;font-weight:700;color:#fff;
+    transition:color 180ms ease;
+  }
+  header.site.scrolled nav.links a,
+  header.site:hover nav.links a{color:var(--ink);}
+  .nav-indicator{
+    position:absolute;bottom:0;height:3px;border-radius:2px 2px 0 0;
+    background:#fff;
+    opacity:0;
+    transition:left 220ms ease, width 220ms ease, opacity 180ms ease, background-color 180ms ease;
+    pointer-events:none;
+  }
+  header.site.scrolled .nav-indicator,
+  header.site:hover .nav-indicator{background:var(--ink);}
+  .nav-indicator.on{opacity:1;}
+  .nav-cta{display:flex;align-items:center;gap:22px;}
+  .nav-cta .btn{padding:12px 22px;font-size:14px;}
+  .menu-toggle{
+    display:none;
+    flex-direction:column;justify-content:center;gap:5px;
+    width:34px;height:34px;background:none;border:none;cursor:pointer;padding:0;
+  }
+  .menu-toggle span{
+    display:block;width:22px;height:2px;background:#fff;
+    transition:transform 180ms ease, opacity 180ms ease, background-color 180ms ease;
+  }
+  header.site.scrolled .menu-toggle span,
+  header.site:hover .menu-toggle span{background:var(--ink);}
+  .menu-toggle.open span:first-child{transform:translateY(3.5px) rotate(45deg);}
+  .menu-toggle.open span:last-child{transform:translateY(-3.5px) rotate(-45deg);}
+
+  .mobile-nav{
+    display:none;
+    position:fixed;top:0;left:0;right:0;bottom:0;
+    background:var(--navy-deep);
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:8px;
+    padding:0 40px;
+    opacity:0;visibility:hidden;
+    transition:opacity 200ms ease;
+    z-index:40;
+  }
+  .mobile-nav.open{opacity:1;visibility:visible;}
+  body.menu-open{overflow:hidden;}
+  .mobile-nav a{
+    color:#fff;font-size:32px;font-weight:700;padding:14px 0;letter-spacing:-0.01em;
+  }
+
+  /* HERO */
+  .hero{
+    height:100vh;
+    display:flex;align-items:center;
+    padding:168px 0 100px;
+    background:linear-gradient(180deg, rgba(0,19,62,0.12) 0%, rgba(0,19,62,0.7) 22%, rgba(0,19,62,0.6) 55%, rgba(0,19,62,0.42) 100%), url('water-deep-wide.jpg');
+    background-size:cover;
+    background-position:center;
+    overflow:hidden;
+  }
+  .hero h1{color:#fff;}
+  .hero .wrap{
+    display:grid;grid-template-columns:1fr 0.92fr;gap:56px;align-items:center;
+    padding:0 24px;
+  }
+  .hero h1{
+    font-size:clamp(50px,6.4vw,94px);
+    letter-spacing:-0.035em;
+    margin-top:18px;
+  }
+  .hero p.lede{
+    color:rgba(255,255,255,0.85);
+    font-size:18px;max-width:440px;margin-top:22px;font-weight:500;line-height:1.55;
+  }
+  .hero-cta{margin-top:36px;}
+
+  .hero-card{
+    position:relative;
+    border-radius:var(--r-card);
+    background:var(--navy);
+    padding:32px;
+    min-height:560px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    overflow:hidden;
+  }
+  .hero-slides{position:absolute;inset:0;}
+  .hero-slide{
+    position:absolute;inset:0;
+    background-size:cover;background-position:center;
+    opacity:0;
+    transition:opacity 1.4s ease;
+  }
+  .hero-slide.active{opacity:1;}
+  .hero-card::before{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(0,19,62,0) 45%, rgba(0,19,62,0.75) 100%);
+  }
+  .hero-card-foot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+  .hero-card-foot h3{color:#fff;font-size:22px;max-width:220px;letter-spacing:-0.02em;}
+
+  /* STATEMENT BAND */
+  .statement{
+    background:linear-gradient(160deg, var(--azure-soft) 0%, var(--neutral) 55%);
+    padding:120px 0;
+    text-align:center;
+  }
+  .statement .wrap{max-width:820px;}
+  .statement h2{
+    font-size:clamp(28px,3.6vw,44px);
+    letter-spacing:-0.025em;
+  }
+  .statement p{
+    margin-top:18px;color:var(--ink-soft);font-size:17px;font-weight:500;
+    line-height:1.6;max-width:620px;margin-left:auto;margin-right:auto;
+  }
+  .statement-stats{
+    display:flex;justify-content:center;gap:48px;
+    margin-top:40px;padding-top:32px;border-top:1px solid var(--line);
+  }
+  .statement-stat{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .statement-stat .num{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
+  .statement-stat .label{font-size:12.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em;}
+  .statement .btn{margin-top:40px;}
+  .reveal{opacity:0;filter:blur(10px);transform:translateY(10px);transition:opacity 700ms ease, filter 700ms ease, transform 700ms ease;}
+  .reveal.in-view{opacity:1;filter:blur(0);transform:none;}
+
+  /* AMBIENT BACKGROUND (catalogue -> commande) */
+  .ambient-zone{position:relative;background:var(--neutral);}
+  .ambient-zone > section{position:relative;z-index:1;}
+  .ambient-blobs{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .ambient-fade-top{
+    position:absolute;top:0;left:0;right:0;height:560px;z-index:0;
+    background:linear-gradient(180deg, var(--neutral) 0%, var(--neutral) 12%, rgba(255,255,255,0) 100%);
+    pointer-events:none;
+  }
+  .ambient-blobs span{
+    position:absolute;inset:0;
+    opacity:0;
+    animation:hueCycle 36s ease-in-out infinite;
+  }
+  .ambient-blobs span:nth-child(1){background:rgba(79,195,247,0.32);animation-delay:0s;}
+  .ambient-blobs span:nth-child(2){background:rgba(255,255,255,0.55);animation-delay:9s;}
+  .ambient-blobs span:nth-child(3){background:rgba(129,212,250,0.34);animation-delay:18s;}
+  .ambient-blobs span:nth-child(4){background:rgba(240,248,255,0.5);animation-delay:27s;}
+  @keyframes hueCycle{
+    0%{opacity:0;}
+    50%{opacity:1;}
+    100%{opacity:0;}
+  }
+  @keyframes cardTone{
+    0%{background-color:var(--neutral-alt);}
+    50%{background-color:var(--neutral);}
+    100%{background-color:var(--neutral-alt);}
+  }
+
+  /* PRODUCT CARD SECTION */
+  .product{padding:0 0 120px;}
+
+  /* CATALOGUE SLIDER */
+  .catalogue{padding:60px 144px 44px;}
+  .catalogue-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:32px;
+    margin-bottom:36px;padding:0 16px;
+  }
+  .catalogue-head-text{max-width:560px;}
+  .catalogue-head-text h2{font-size:clamp(28px,3vw,38px);}
+  .catalogue-head-text p{margin-top:14px;font-size:16px;color:var(--ink-soft);font-weight:500;max-width:460px;}
+  .catalogue-nav{display:flex;gap:10px;flex-shrink:0;}
+  .slider-arrow{
+    display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;
+    background:var(--neutral-alt);color:var(--ink);border:none;cursor:pointer;
+    transition:background 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+  .slider-arrow:hover{background:var(--navy);color:#fff;transform:translateY(-1px);}
+  .slider-arrow svg{width:18px;height:18px;}
+  .catalogue-track{
+    display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px 16px 10px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .catalogue-track::-webkit-scrollbar{display:none;}
+  .catalogue-card{
+    position:relative;flex:0 0 350px;height:467px;
+    border-radius:28px;overflow:hidden;
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    scroll-snap-align:start;
+    transition:
+      flex-basis 450ms cubic-bezier(0.16,1,0.3,1),
+      opacity 80ms linear,
+      transform 80ms linear,
+      filter 80ms linear;
+  }
+  .catalogue-card:hover{flex-basis:460px;}
+  .catalogue-track:has(.catalogue-card:last-child:hover) .catalogue-card:not(:last-child){
+    flex-basis:280px;
+  }
+  .catalogue-reveal{
+    opacity:0;transform:translateY(56px);filter:blur(6px);
+    transition:opacity 80ms linear, transform 80ms linear, filter 80ms linear;
+  }
+  .catalogue-reveal-card{opacity:0;transform:translateY(80px) scale(0.88) rotate(-2deg);filter:blur(10px);}
+  .catalogue-photo{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;object-position:center 62%;
+    padding:30px 30px 0;
+    z-index:1;
+  }
+  .catalogue-card .size{position:absolute;z-index:3;top:26px;left:26px;color:#fff;font-size:30px;font-weight:800;letter-spacing:-0.02em;}
+  .catalogue-card .type{position:absolute;z-index:3;bottom:24px;left:24px;}
+  @media (max-width:600px){
+    .catalogue-card{flex-basis:240px;height:320px;}
+    .catalogue-card:hover{flex-basis:240px;}
+    .catalogue-track:has(.catalogue-card:last-child:hover) .catalogue-card:not(:last-child){
+      flex-basis:240px;
+    }
+  }
+
+  .product-card{
+    border-radius:var(--r-card);
+    background:var(--navy);
+    color:#fff;
+    padding:64px;
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .product-card h2{font-size:clamp(28px,3.2vw,40px);color:#fff;max-width:440px;}
+  .product-card p{color:rgba(255,255,255,0.78);font-size:16.5px;max-width:420px;margin-top:20px;font-weight:500;}
+
+  .formats{margin-top:0;}
+  .format-group-label{
+    display:block;margin-top:22px;font-size:12px;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.5);
+  }
+  .formats > .format-group-label:first-child{margin-top:0;}
+  .format-row{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:16px 0;border-top:1px solid rgba(255,255,255,0.16);
+  }
+  .format-group-label + .format-row{border-top:none;padding-top:12px;}
+  .format-row:last-child{border-bottom:1px solid rgba(255,255,255,0.16);}
+  .format-size{font-size:21px;font-weight:800;}
+  .format-label{font-size:14px;color:rgba(255,255,255,0.66);font-weight:600;}
+
+  /* PROMOTIONS */
+  .promo{padding:0 0 120px;}
+  .promo-head{max-width:640px;margin-bottom:44px;}
+  .promo-head h2{font-size:clamp(30px,3.4vw,44px);}
+  .promo-head p{margin-top:18px;font-size:17px;color:var(--ink-soft);font-weight:500;max-width:520px;}
+  .promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .promo-card{
+    position:relative;border-radius:var(--r-card);padding:44px;
+    background:var(--neutral-alt);
+    animation:cardTone 36s ease-in-out infinite;
+  }
+  .promo-card.featured{background:var(--navy);color:#fff;animation:none;}
+  .promo-card .pill-tag{position:absolute;top:28px;right:28px;background:var(--azure);color:#fff;}
+  .promo-percent{font-size:clamp(48px,5vw,64px);font-weight:800;color:var(--navy);letter-spacing:-0.03em;line-height:1;}
+  .promo-card.featured .promo-percent{color:#fff;}
+  .promo-card h3{margin-top:18px;font-size:20px;font-weight:800;letter-spacing:-0.015em;max-width:280px;}
+  .promo-card p{margin-top:12px;color:var(--ink-soft);font-size:15px;font-weight:500;line-height:1.6;max-width:320px;}
+  .promo-card.featured p{color:rgba(255,255,255,0.78);}
+  .promo-foot{margin-top:44px;text-align:center;}
+
+  /* PROCESS — pinned scrollytelling */
+  .process{padding:0;}
+  .process-runway{position:relative;}
+  .process-pin{
+    position:sticky;top:0;height:100vh;overflow-x:clip;overflow-y:visible;
+    display:flex;align-items:center;justify-content:center;
+    padding-top:100px;box-sizing:border-box;
+  }
+  .process-intro{
+    position:absolute;inset:0;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:0 32px;pointer-events:none;
+  }
+  .process-intro-eyebrow{
+    display:block;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;
+    font-size:13px;color:var(--azure);
+    opacity:0;transform-origin:center center;will-change:transform,opacity,color;
+  }
+  .process-intro-title{
+    margin-top:14px;font-weight:800;letter-spacing:-0.025em;line-height:1.04;color:var(--ink);
+    font-size:clamp(30px,3.4vw,44px);max-width:760px;
+    opacity:0;transform-origin:center center;will-change:transform,opacity;
+  }
+  .process-intro-lede{
+    margin-top:18px;font-size:17px;color:var(--ink-soft);font-weight:500;max-width:520px;
+    opacity:0;will-change:transform,opacity;
+  }
+  .process-steps{
+    position:absolute;inset:0;z-index:1;
+    display:flex;align-items:center;justify-content:center;padding:0 32px;pointer-events:none;
+  }
+  .process-step{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:0 32px;
+  }
+  .process-step .step-title{
+    font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-0.02em;color:var(--ink);
+    opacity:0;will-change:transform,opacity;
+  }
+  .process-step .step-copy{
+    margin-top:20px;font-size:18px;color:var(--ink-soft);font-weight:500;max-width:560px;line-height:1.6;
+    opacity:0;will-change:transform,opacity;
+  }
+  .process-corner{
+    position:absolute;z-index:0;
+    width:340px;height:340px;border-radius:var(--r-media);overflow:hidden;
+    opacity:0;pointer-events:none;
+    box-shadow:0 24px 60px rgba(0,20,60,0.18);
+    will-change:transform,opacity;
+  }
+  .process-corner img{width:100%;height:100%;object-fit:cover;display:block;}
+  .corner-tl{top:-70px;left:-70px;}
+  .corner-tr{top:-70px;right:-70px;}
+  .corner-bl{bottom:-70px;left:-70px;}
+  .corner-br{bottom:-70px;right:-70px;}
+  @media (max-width:960px){
+    .process-pin{padding-top:80px;}
+    .process-intro-title{max-width:90vw;}
+    .process-step .step-copy{max-width:88vw;}
+    .corner-tr, .corner-bl{display:none;}
+    .process-corner{width:min(80vw,300px);height:240px;}
+    .corner-tl{top:-40px;left:0;right:0;margin:0 auto;}
+    .corner-br{bottom:-40px;left:0;right:0;margin:0 auto;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .process-runway{height:auto !important;}
+    .process-pin{position:static;height:auto;overflow:visible;padding:64px 0;}
+    .process-intro{position:static;display:block;text-align:left;padding:0;pointer-events:auto;}
+    .process-intro-eyebrow{opacity:1 !important;transform:none !important;color:var(--azure) !important;}
+    .process-intro-title{opacity:1 !important;transform:none !important;font-size:clamp(28px,6vw,38px);max-width:100%;}
+    .process-intro-lede{opacity:1 !important;transform:none !important;max-width:100%;}
+    .process-steps{position:static;display:block;padding:0;margin-top:56px;pointer-events:auto;}
+    .process-step{position:static;display:block;text-align:left;padding:0;margin-top:40px;}
+    .process-step:first-child{margin-top:0;}
+    .process-step .step-title{opacity:1 !important;transform:none !important;font-size:26px;}
+    .process-step .step-copy{opacity:1 !important;transform:none !important;max-width:100%;}
+    .process-corner{display:none;}
+  }
+
+  /* CHILL — contained media card */
+  .chill{padding:180px 0 120px;}
+  .chill-card{
+    position:relative;border-radius:var(--r-card);overflow:hidden;
+    min-height:380px;display:flex;align-items:center;
+    background:linear-gradient(100deg, rgba(0,15,52,0.82) 0%, rgba(0,15,52,0.35) 55%, rgba(0,15,52,0.08) 100%), url('icing.jpg');
+    background-size:cover;background-position:center;
+    padding:56px;
+  }
+  .chill-card h2{color:#fff;font-size:clamp(28px,3.4vw,42px);margin-top:14px;}
+  .chill-card h2 .chill-phrase{display:block;white-space:nowrap;}
+
+  /* PRESENCE */
+  .presence{padding:0 0 120px;}
+  .presence .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .presence-copy h2{font-size:clamp(28px,3.2vw,40px);margin-top:16px;}
+  .presence-copy p{color:var(--ink-soft);font-size:16.5px;margin-top:20px;font-weight:500;max-width:440px;}
+  .city-list{margin-top:32px;display:flex;flex-wrap:wrap;gap:0;font-size:16px;}
+  .city-list span{
+    color:var(--ink);font-weight:700;position:relative;padding-right:20px;
+  }
+  .city-list span:not(:last-child)::after{
+    content:'';position:absolute;right:10px;top:50%;width:4px;height:4px;border-radius:50%;
+    background:var(--azure);transform:translateY(-50%);
+  }
+  .presence-image{
+    border-radius:var(--r-card);overflow:hidden;
+    aspect-ratio:4/3;
+  }
+  .presence-image img{width:100%;height:100%;object-fit:cover;}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:0 0 120px;}
+  .testi-head{max-width:640px;margin:0 auto 44px;text-align:center;}
+  .testi-head h2{font-size:clamp(30px,3.4vw,44px);}
+  .testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .testi-card{background:var(--neutral-alt);border-radius:var(--r-card);padding:44px;animation:cardTone 36s ease-in-out infinite;}
+  .testi-mark{
+    display:block;font-family:Georgia,'Times New Roman',serif;
+    font-size:60px;font-weight:700;color:var(--azure);line-height:1;margin-bottom:10px;
+  }
+  .testi-quote{font-size:19px;font-weight:600;color:var(--ink);line-height:1.5;letter-spacing:-0.01em;}
+  .testi-author{display:block;margin-top:22px;color:var(--ink-soft);font-size:14px;font-weight:600;}
+
+  .testi-audio{
+    position:relative;z-index:1;
+    max-width:480px;margin:32px auto 0;
+    background:var(--neutral-alt);
+    border-radius:999px;
+    padding:10px 26px 10px 15px;
+    display:flex;align-items:center;gap:18px;
+    box-shadow:0 4px 20px rgba(0,20,60,0.06);
+    animation:cardTone 36s ease-in-out infinite;
+    transition:transform 380ms cubic-bezier(0.16,1,0.3,1), box-shadow 380ms ease;
+  }
+  .testi-audio.audio-active{
+    position:fixed;top:50%;left:50%;
+    width:calc(100% - 48px);max-width:480px;margin:0;
+    z-index:101;
+    box-shadow:0 24px 60px rgba(0,20,60,0.3);
+    animation:audioBoxPop 380ms cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes audioBoxPop{
+    from{opacity:0;transform:translate(-50%,-50%) scale(0.92);}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1.04);}
+  }
+  .testi-audio-overlay{
+    position:fixed;inset:0;z-index:100;
+    overflow:hidden;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;
+    transition:opacity 380ms ease;
+  }
+  .testi-audio-overlay.active{opacity:1;pointer-events:auto;}
+  body.audio-modal-open{overflow:hidden;}
+  .testi-audio-blobs{
+    position:absolute;inset:0;
+    pointer-events:none;
+  }
+  .testi-audio-blobs span{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle, rgba(160,210,255,0.42) 0%, rgba(160,210,255,0) 72%);
+    filter:blur(36px);
+    animation:testiBlobFloat 12s ease-in-out infinite;
+  }
+  .blob-tl{width:340px;height:340px;top:-120px;left:-100px;animation-name:testiBlobFloat1;animation-duration:16s;}
+  .blob-tr{width:280px;height:280px;top:-90px;right:-90px;animation-name:testiBlobFloat2;animation-duration:13s;animation-delay:1s;}
+  .blob-bl{width:360px;height:360px;bottom:-130px;left:-90px;animation-name:testiBlobFloat3;animation-duration:18s;animation-delay:2s;}
+  .blob-br{width:300px;height:300px;bottom:-100px;right:-110px;animation-name:testiBlobFloat4;animation-duration:14.5s;animation-delay:0.6s;}
+  .blob-l{width:220px;height:220px;top:22%;left:-110px;animation-name:testiBlobFloat2;animation-duration:11.5s;animation-delay:1.6s;}
+  .blob-r{width:240px;height:240px;top:32%;right:-120px;animation-name:testiBlobFloat1;animation-duration:12.5s;animation-delay:0.9s;}
+  .blob-tc{width:200px;height:200px;top:2%;left:38%;animation-name:testiBlobFloat4;animation-duration:10.5s;animation-delay:2.4s;}
+  .blob-bc{width:210px;height:210px;bottom:4%;left:46%;animation-name:testiBlobFloat3;animation-duration:11.5s;animation-delay:1.2s;}
+  @media (max-width:960px){
+    .blob-l,.blob-r{display:none;}
+  }
+  @media (min-width:961px){
+    .blob-tl{width:520px;height:520px;top:-180px;left:-160px;}
+    .blob-tr{width:440px;height:440px;top:-140px;right:-140px;}
+    .blob-bl{width:540px;height:540px;bottom:-190px;left:-140px;}
+    .blob-br{width:460px;height:460px;bottom:-150px;right:-160px;}
+    .blob-l{width:360px;height:360px;left:-170px;}
+    .blob-r{width:380px;height:380px;right:-180px;}
+    .blob-tc{width:320px;height:320px;}
+    .blob-bc{width:340px;height:340px;}
+  }
+  @keyframes testiBlobFloat1{
+    0%,100%{transform:translate(0,0) scale(1);}
+    22%{transform:translate(34px,-28px) scale(1.15);}
+    48%{transform:translate(-22px,22px) scale(0.88);}
+    74%{transform:translate(26px,18px) scale(1.08);}
+  }
+  @keyframes testiBlobFloat2{
+    0%,100%{transform:translate(0,0) scale(1);}
+    30%{transform:translate(-38px,14px) scale(0.86);}
+    58%{transform:translate(18px,-32px) scale(1.14);}
+    82%{transform:translate(-12px,-16px) scale(1.04);}
+  }
+  @keyframes testiBlobFloat3{
+    0%,100%{transform:translate(0,0) scale(1);}
+    18%{transform:translate(22px,26px) scale(1.12);}
+    42%{transform:translate(-32px,-16px) scale(0.9);}
+    66%{transform:translate(12px,-28px) scale(1.16);}
+    88%{transform:translate(-18px,12px) scale(0.94);}
+  }
+  @keyframes testiBlobFloat4{
+    0%,100%{transform:translate(0,0) scale(1);}
+    27%{transform:translate(-28px,-24px) scale(1.08);}
+    53%{transform:translate(24px,28px) scale(0.88);}
+    79%{transform:translate(-16px,18px) scale(1.12);}
+  }
+  .testi-audio-toggle{
+    position:relative;z-index:1;
+    flex-shrink:0;width:52px;height:52px;border-radius:50%;
+    background:var(--navy);color:#fff;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background 180ms ease, transform 180ms ease;
+  }
+  .testi-audio-toggle:hover{background:var(--ink);transform:scale(1.06);}
+  .testi-audio-toggle svg{width:18px;height:18px;}
+  .testi-audio-toggle .icon-play{margin-left:2px;}
+  .testi-audio-toggle .icon-spinner{
+    width:18px;height:18px;border-radius:50%;
+    border:2px solid rgba(255,255,255,0.3);
+    border-top-color:#fff;
+    animation:testiSpin 0.8s linear infinite;
+  }
+  @keyframes testiSpin{to{transform:rotate(360deg);}}
+  .testi-audio-body{position:relative;z-index:1;flex:1;min-width:0;}
+  .testi-audio-label{
+    display:block;font-size:12px;font-weight:700;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:0.08em;margin-bottom:9px;
+  }
+  .testi-audio-track{
+    position:relative;height:6px;border-radius:999px;
+    background:rgba(11,23,48,0.12);cursor:pointer;
+  }
+  .testi-audio-progress{
+    position:relative;height:100%;width:0%;border-radius:999px;
+    background:var(--azure);
+  }
+  .testi-audio-progress::after{
+    content:'';position:absolute;top:50%;right:-6px;width:12px;height:12px;
+    border-radius:50%;background:var(--azure);transform:translateY(-50%);
+    box-shadow:0 0 0 3px var(--neutral-alt);
+  }
+  .testi-audio-time{
+    display:flex;justify-content:space-between;margin-top:9px;
+    font-size:12px;font-weight:600;color:var(--ink-soft);
+  }
+
+  /* COMMITMENT / STATS */
+  .commitment{padding:0 0 120px;}
+  .commitment-card{
+    background:var(--neutral-alt);
+    border-radius:var(--r-card);
+    padding:64px;
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;
+    animation:cardTone 36s ease-in-out infinite;
+  }
+  .commitment-copy h2{font-size:clamp(28px,3.2vw,40px);max-width:440px;}
+  .commitment-copy p{margin-top:20px;font-size:16.5px;color:var(--ink-soft);font-weight:500;max-width:440px;}
+  .stats{display:flex;flex-direction:column;gap:36px;justify-content:center;}
+  .stat{border-top:1px solid var(--line);padding-top:22px;}
+  .stat:first-child{border-top:none;padding-top:0;}
+  .stat .num{font-size:52px;font-weight:800;color:var(--navy);letter-spacing:-0.03em;line-height:1;}
+  .stat .label{margin-top:8px;font-size:14.5px;color:var(--ink-soft);font-weight:600;max-width:360px;}
+
+  /* CLOSING CTA CARD */
+  .cta{padding:0 0 120px;}
+  .cta-card{
+    position:relative;border-radius:var(--r-card);overflow:hidden;
+    text-align:center;padding:90px 40px;
+    background:linear-gradient(180deg, rgba(0,20,66,0.88) 0%, rgba(0,14,50,0.94) 100%), url('water-bright-wide.jpg');
+    background-size:cover;background-position:center;
+  }
+  .cta-card h2{font-size:clamp(28px,3.6vw,44px);color:#fff;max-width:600px;margin:0 auto;}
+  .cta-card p{color:rgba(255,255,255,0.75);margin-top:14px;font-size:16.5px;font-weight:500;}
+  .cta-card .btn{margin-top:32px;}
+
+  /* ORDER FORM */
+  .order{padding:0 0 120px;}
+  .order-card{background:var(--navy);border-radius:var(--r-card);padding:64px;}
+  .order-head{max-width:600px;margin-bottom:44px;}
+  .order-head h2{color:#fff;font-size:clamp(28px,3.2vw,40px);margin-top:16px;}
+  .order-head p{color:rgba(255,255,255,0.75);margin-top:16px;font-size:16px;font-weight:500;line-height:1.6;}
+  .order-form{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .field{display:flex;flex-direction:column;gap:10px;min-width:0;}
+  .field-full{grid-column:1 / -1;}
+  .field label{color:rgba(255,255,255,0.85);font-size:13.5px;font-weight:700;letter-spacing:0.01em;}
+  .field input,.field textarea{
+    width:100%;
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(20px) saturate(1.3);
+    -webkit-backdrop-filter:blur(20px) saturate(1.3);
+    border:none;
+    border-radius:16px;
+    padding:15px 18px;
+    color:var(--ink);
+    font-family:inherit;font-size:15px;font-weight:500;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 14px rgba(0,0,0,0.08);
+    transition:background 200ms ease, box-shadow 200ms ease;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:rgba(11,23,48,0.42);}
+  .field input:focus,.field textarea:focus{
+    outline:none;
+    background:rgba(255,255,255,0.68);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 2px rgba(12,91,254,0.55), 0 4px 14px rgba(0,0,0,0.1);
+  }
+  .field textarea{min-height:100px;resize:vertical;}
+  .radio-group{display:flex;gap:12px;}
+  .radio-pill{position:relative;cursor:pointer;}
+  .radio-pill input{position:absolute;opacity:0;width:1px;height:1px;}
+  .radio-pill span{
+    display:inline-flex;padding:13px 26px;border-radius:999px;
+    background:rgba(255,255,255,0.4);
+    backdrop-filter:blur(20px) saturate(1.3);
+    -webkit-backdrop-filter:blur(20px) saturate(1.3);
+    color:rgba(11,23,48,0.75);font-size:14.5px;font-weight:700;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);
+    transition:all 200ms ease;
+  }
+  .radio-pill input:checked + span{
+    background:rgba(255,255,255,0.92);
+    color:var(--navy);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.7), 0 4px 14px rgba(0,0,0,0.12);
+  }
+  .radio-pill input:focus-visible + span{box-shadow:0 0 0 2px rgba(12,91,254,0.6);}
+  .order-form .btn{grid-column:1 / -1;justify-self:start;margin-top:8px;}
+  .order-note{grid-column:1 / -1;color:rgba(255,255,255,0.55);font-size:13px;font-weight:500;margin-top:-8px;}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:rgba(255,255,255,0.7);padding:72px 0 32px;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .footer-brand img{height:28px;width:auto;margin-bottom:18px;}
+  .footer-brand p{font-size:14.5px;max-width:280px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:18px;letter-spacing:0.02em;}
+  .footer-col a{display:block;font-size:14.5px;margin-bottom:12px;color:rgba(255,255,255,0.68);transition:color 180ms ease;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:13px;color:rgba(255,255,255,0.5);flex-wrap:wrap;gap:12px;}
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    .wrap{padding:0 24px;}
+    .catalogue{padding:48px 24px 40px;}
+    .catalogue-head{padding:0 8px;}
+    .catalogue-nav{display:none;}
+    .catalogue-card{flex-basis:300px;height:400px;}
+    .catalogue-card:hover{flex-basis:300px;}
+    .catalogue-track:has(.catalogue-card:last-child:hover) .catalogue-card:not(:last-child){
+      flex-basis:300px;
+    }
+    nav.links{display:none;}
+    .menu-toggle{display:flex;}
+    .mobile-nav{display:flex;}
+    .hero{
+      height:auto;min-height:100vh;overflow:visible;padding-top:96px;
+      background:linear-gradient(180deg, rgba(0,19,62,0.12) 0%, rgba(0,19,62,0.7) 22%, rgba(0,19,62,0.6) 55%, rgba(0,19,62,0.42) 100%), url('water-deep.jpg');
+      background-size:cover;background-position:center;
+    }
+    .hero .wrap{grid-template-columns:1fr;gap:44px;}
+    .nav-row{height:70px;}
+    .hero-card{min-height:420px;}
+    .hero-card-foot h3{font-size:18px;max-width:160px;}
+    .product > .wrap{padding:0;max-width:none;}
+    .product-card{
+      grid-template-columns:1fr;gap:40px;padding:44px 28px;
+      border-radius:0;
+      background:linear-gradient(180deg, rgba(0,19,62,0.95) 0%, rgba(0,19,62,0.78) 45%, rgba(0,19,62,0.55) 100%), url('water-deep.jpg');
+      background-size:cover;background-position:center;
+    }
+    .presence .wrap{display:flex;flex-direction:column;gap:20px;}
+    .presence-copy{display:contents;}
+    .presence-copy > .eyebrow{order:1;}
+    .presence-copy > h2{order:2;margin-top:0;}
+    .presence-copy > p{order:3;margin-top:0;}
+    .presence-image{order:4;aspect-ratio:16/10;transform:rotate(-3deg);}
+    .presence-copy > .city-list{order:5;margin-top:0;}
+    .presence-copy > .link-arrow{order:6;margin-top:0 !important;}
+    .chill .wrap{padding:0;max-width:none;}
+    .chill-card{border-radius:0;}
+    .chill-card h2 .chill-word{display:block;}
+    .commitment-card{grid-template-columns:1fr;gap:40px;padding:44px 28px;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .promo-grid{grid-template-columns:1fr;gap:24px;}
+    .testi-grid{grid-template-columns:1fr;gap:24px;}
+    .order{padding-bottom:0;}
+    .order .wrap{padding:0;max-width:none;}
+    .order-card{padding:44px 24px;border-radius:0;}
+    .order-form{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .footer-top{grid-template-columns:1fr;}
+    .cta-card{padding:64px 24px;}
+    .promo-card,.testi-card{padding:32px 24px;}
+    .catalogue{padding:32px 16px 28px;}
+    .catalogue-head{padding:0 4px;gap:16px;}
+    .catalogue-track{padding:4px 4px 10px;gap:14px;}
+  }
+</style>
+</head>
+<body class="intro-lock">
+
+<div class="intro-splash" aria-hidden="true">
+  <img src="logo-white.png" alt="Delico">
+</div>
+
+<header class="site" id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="#top" class="brand-mark">
+      <img src="logo-white.png" alt="Delico" class="logo-white">
+      <img src="logo-navy.png" alt="Delico" class="logo-navy">
+    </a>
+    <nav class="links">
+      <a href="#produit">Le produit</a>
+      <a href="#offres">Offres</a>
+      <a href="#qualite">Qualité</a>
+      <a href="#presence">Nous trouver</a>
+      <a href="#engagement">Engagement</a>
+      <span class="nav-indicator" id="navIndicator"></span>
+    </nav>
+    <div class="nav-cta">
+      <a href="#commande" class="btn btn-dark" id="navCta">Commander</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#produit">Le produit</a>
+  <a href="#offres">Offres</a>
+  <a href="#qualite">Qualité</a>
+  <a href="#presence">Nous trouver</a>
+  <a href="#engagement">Engagement</a>
+  <a href="#commande">Commander</a>
+</nav>
+<div class="nav-scrim"></div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span class="reveal-line"><span class="reveal-inner">Oyo nde</span></span><span class="reveal-line"><span class="reveal-inner">mayi ya Bien</span></span></h1>
+      <p class="lede">Une eau d'une pureté exceptionnelle, pensée chaque jour pour votre santé et celle de vos proches.</p>
+      <div class="hero-cta">
+        <a href="#produit" class="btn btn-outline" style="border-color:rgba(255,255,255,0.85);">Découvrir Delico</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active" style="background-image:url('hover (1).jpg')"></div>
+        <div class="hero-slide" style="background-image:url('hover (2).jpg')"></div>
+        <div class="hero-slide" style="background-image:url('hover (3).jpg')"></div>
+        <div class="hero-slide" style="background-image:url('hover (4).jpg')"></div>
+        <div class="hero-slide" style="background-image:url('hover (5).jpg')"></div>
+      </div>
+      <div class="hero-card-foot">
+        <h3>Fraîche à chaque commande.</h3>
+        <a href="#produit" class="btn btn-outline">Nos formats</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap reveal" id="statementReveal">
+    <span class="eyebrow">Découvrez Delico</span>
+    <h2>Votre eau potable, saine et légère.</h2>
+    <p>7x purifiée et 3x sécurisée pour votre sûreté. Plus de 3 ans d'expérience dans la production d'eau de qualité supérieure à Kinshasa et à Kindu.</p>
+    <div class="statement-stats">
+      <div class="statement-stat"><span class="num">7x</span><span class="label">Purifiée</span></div>
+      <div class="statement-stat"><span class="num">3x</span><span class="label">Sécurisée</span></div>
+      <div class="statement-stat"><span class="num">3+</span><span class="label">Ans d'expérience</span></div>
+    </div>
+    <a href="#qualite" class="btn btn-dark">Découvrir notre process</a>
+  </div>
+</section>
+
+<div class="ambient-zone">
+  <div class="ambient-blobs">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="ambient-fade-top"></div>
+
+<section class="product" id="produit">
+  <div class="catalogue">
+    <div class="catalogue-head">
+      <div class="catalogue-head-text catalogue-reveal" id="catalogueHeadText">
+        <span class="eyebrow">Notre catalogue</span>
+        <h2>Un format pour chaque besoin.</h2>
+        <p>De la fontaine pour la maison et le bureau au pack économique pour la famille, découvrez toute la gamme Delico.</p>
+      </div>
+      <div class="catalogue-nav catalogue-reveal">
+        <button class="slider-arrow" id="cataloguePrev" aria-label="Format précédent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="slider-arrow" id="catalogueNext" aria-label="Format suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+    <div class="catalogue-track" id="catalogueTrack">
+      <div class="catalogue-card catalogue-reveal-card">
+        <img src="bottle-shot.png" alt="Fontaine Delico 18,5 L" class="catalogue-photo">
+        <span class="size">18,5 L</span>
+        <span class="type pill-tag">Fontaine</span>
+      </div>
+      <div class="catalogue-card catalogue-reveal-card">
+        <img src="bottle-shot.png" alt="Bidon Delico 20 L" class="catalogue-photo">
+        <span class="size">20 L</span>
+        <span class="type pill-tag">Bidon</span>
+      </div>
+      <div class="catalogue-card catalogue-reveal-card">
+        <img src="bottle-shot.png" alt="Bidon Delico 10 L" class="catalogue-photo">
+        <span class="size">10 L</span>
+        <span class="type pill-tag">Bidon</span>
+      </div>
+      <div class="catalogue-card catalogue-reveal-card">
+        <img src="bottle-shot.png" alt="Bidon Delico 5 L" class="catalogue-photo">
+        <span class="size">5 L</span>
+        <span class="type pill-tag">Bidon</span>
+      </div>
+      <div class="catalogue-card catalogue-reveal-card">
+        <img src="bottle-shot.png" alt="Bouteille Delico 5 L" class="catalogue-photo">
+        <span class="size">5 L</span>
+        <span class="type pill-tag">Bouteille</span>
+      </div>
+      <div class="catalogue-card catalogue-reveal-card">
+        <img src="bottle-shot.png" alt="Pack économique 2 bouteilles Delico 5 L" class="catalogue-photo">
+        <span class="size">2 x 5 L</span>
+        <span class="type pill-tag">Pack économique</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="product-card">
+      <div>
+        <span class="eyebrow on-dark">Le produit</span>
+        <h2>Une eau pensée pour votre quotidien, pas seulement pour votre soif.</h2>
+        <p>Delico est filtrée, minéralisée et contrôlée pour rester constante, verre après verre, bouteille après bouteille. Elle vous accompagne à la maison, au bureau, en famille comme entre amis.</p>
+      </div>
+      <div class="formats">
+        <span class="format-group-label">Pour la maison et le bureau</span>
+        <div class="format-row"><span class="format-size">18,5 L</span><span class="format-label">Fontaine</span></div>
+        <div class="format-row"><span class="format-size">20 L</span><span class="format-label">Bidon</span></div>
+        <div class="format-row"><span class="format-size">10 L</span><span class="format-label">Bidon</span></div>
+        <span class="format-group-label">Pour la famille au quotidien</span>
+        <div class="format-row"><span class="format-size">5 L</span><span class="format-label">Bidon</span></div>
+        <div class="format-row"><span class="format-size">5 L</span><span class="format-label">Bouteille</span></div>
+        <div class="format-row"><span class="format-size">2 x 5 L</span><span class="format-label">Pack économique</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promo" id="offres">
+  <div class="wrap">
+    <div class="promo-head">
+      <span class="eyebrow">Offres du moment</span>
+      <h2>Commandez plus, profitez plus.</h2>
+      <p>Deux paliers pensés pour les familles comme pour les revendeurs, valables sur toute commande groupée.</p>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <div class="promo-percent">10%</div>
+        <h3>Bonus gratuit</h3>
+        <p>Dès 10 bidons commandés, 10% de bidons supplémentaires vous sont offerts gratuitement.</p>
+      </div>
+      <div class="promo-card featured">
+        <span class="pill-tag">Meilleure offre</span>
+        <div class="promo-percent">20%</div>
+        <h3>Bonus gratuit + livraison offerte</h3>
+        <p>À partir de 100 bidons commandés, profitez de 20% de bonus gratuit et de la livraison à domicile offerte.</p>
+      </div>
+    </div>
+    <div class="promo-foot">
+      <a href="#commande" class="btn btn-dark">Commander maintenant</a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="qualite">
+  <div class="process-runway" id="processRunway">
+    <div class="process-pin">
+      <div class="process-corner corner-tl"><img src="water-bright.jpg" alt="" loading="lazy"></div>
+      <div class="process-corner corner-tr"><img src="bottle-shot.png" alt="" loading="lazy"></div>
+      <div class="process-corner corner-bl"><img src="Captage.jpg" alt="" loading="lazy"></div>
+      <div class="process-corner corner-br"><img src="water-deep.jpg" alt="" loading="lazy"></div>
+      <div class="process-intro" id="processIntro">
+        <span class="process-intro-eyebrow">Notre procedure</span>
+        <h2 class="process-intro-title">De la source à votre verre, en trois étapes.</h2>
+        <p class="process-intro-lede">Chaque bouteille suit le même chemin exigeant, du captage à la mise en rayon, pour que la qualité ne varie jamais.</p>
+      </div>
+      <div class="process-steps" id="processSteps">
+        <div class="process-step">
+          <h3 class="step-title">Captage</h3>
+          <p class="step-copy">L'eau est puisée à la source, à l'abri de toute pollution extérieure, puis acheminée sans délai vers notre site.</p>
+        </div>
+        <div class="process-step">
+          <h3 class="step-title">Purification</h3>
+          <p class="step-copy">Filtration en plusieurs étapes et contrôles réguliers en laboratoire pour garantir une eau saine à chaque lot.</p>
+        </div>
+        <div class="process-step">
+          <h3 class="step-title">Embouteillage</h3>
+          <p class="step-copy">Conditionnement local dans des conditions d'hygiène strictes, pour une fraîcheur constante jusqu'à vous.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chill">
+  <div class="wrap">
+    <div class="chill-card">
+      <div class="reveal">
+        <span class="eyebrow on-dark">Fraîcheur garantie</span>
+        <h2><span class="chill-phrase"><span class="chill-word">Servie</span> <span class="chill-word">glacée.</span></span> <span class="chill-phrase"><span class="chill-word">Ressentie</span> <span class="chill-word">immédiatement.</span></span></h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="presence" id="presence">
+  <div class="wrap">
+    <div class="presence-copy">
+      <span class="eyebrow">Nous trouver</span>
+      <h2>Delico est déjà autour de vous.</h2>
+      <p>Vous l'avez peut-être aperçue sur un panneau en ville, ou dans le rayon de votre boutique de quartier. Delico est aujourd'hui disponible à Kinshasa et à Kindu, avec une distribution en pleine expansion.</p>
+      <div class="city-list">
+        <span>Kinshasa</span><span>Kindu</span>
+      </div>
+      <a href="#commande" class="link-arrow" style="display:inline-block;margin-top:34px;">Commander dans votre ville</a>
+    </div>
+    <div class="presence-image">
+      <img src="billboard.jpg" alt="Affichage publicitaire Delico en ville">
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="testi-head">
+      <span class="eyebrow">Témoignages clients</span>
+      <h2>Ce que nos clients disent de nous.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <span class="testi-mark">&ldquo;</span>
+        <p class="testi-quote">Delico eza Mayi kitoko Penza !</p>
+        <span class="testi-author">Un client fidèle</span>
+      </div>
+      <div class="testi-card">
+        <span class="testi-mark">&ldquo;</span>
+        <p class="testi-quote">Delico eza Mayi ya bien, eza neti mayi ya source.</p>
+        <span class="testi-author">Un père de famille</span>
+      </div>
+    </div>
+    <div class="testi-audio">
+      <button class="testi-audio-toggle" id="audioToggle" type="button" aria-label="Écouter le témoignage audio">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg>
+        <span class="icon-spinner" style="display:none"></span>
+      </button>
+      <div class="testi-audio-body">
+        <span class="testi-audio-label">Témoignage audio</span>
+        <div class="testi-audio-track" id="audioTrack">
+          <div class="testi-audio-progress" id="audioProgress"></div>
+        </div>
+        <div class="testi-audio-time">
+          <span id="audioCurrent">0:00</span>
+          <span id="audioDuration">0:00</span>
+        </div>
+      </div>
+      <audio id="testiAudio" src="temoignage-audio.m4a" preload="metadata"></audio>
+    </div>
+  </div>
+</section>
+
+<div class="testi-audio-overlay" id="audioOverlay">
+  <div class="testi-audio-blobs" aria-hidden="true">
+    <span class="blob-tl"></span>
+    <span class="blob-tr"></span>
+    <span class="blob-bl"></span>
+    <span class="blob-br"></span>
+    <span class="blob-l"></span>
+    <span class="blob-r"></span>
+    <span class="blob-tc"></span>
+    <span class="blob-bc"></span>
+  </div>
+</div>
+
+<section class="commitment" id="engagement">
+  <div class="wrap">
+    <div class="commitment-card">
+      <div class="commitment-copy">
+        <span class="eyebrow">Notre engagement</span>
+        <h2>Une marque locale, pensée pour durer.</h2>
+        <p>Produire de l'eau responsable, c'est aussi soutenir l'économie locale et penser à ce qui vient après la bouteille. Delico investit dans ses équipes et dans une distribution plus proche de chaque foyer.</p>
+        <a href="#" class="link-arrow" style="display:inline-block;margin-top:20px;">En savoir plus sur notre démarche</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">100%</div>
+          <div class="label">Source et embouteillage réalisés en République Démocratique du Congo</div>
+        </div>
+        <div class="stat">
+          <div class="num">2</div>
+          <div class="label">Villes desservies aujourd'hui : Kinshasa et Kindu, et bientôt plus</div>
+        </div>
+        <div class="stat">
+          <div class="num">6</div>
+          <div class="label">Formats disponibles, du plus nomade au plus familial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-card">
+      <h2>Prêt à commander votre eau Delico&nbsp;?</h2>
+      <p>Remplissez le formulaire ci-dessous, nous vous recontactons sur WhatsApp pour confirmer la livraison à Kinshasa ou à Kindu.</p>
+      <a href="#commande" class="btn btn-outline">Commander maintenant</a>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="commande">
+  <div class="wrap">
+    <div class="order-card">
+      <div class="order-head">
+        <span class="eyebrow on-dark">Commander</span>
+        <h2>Passez votre commande en quelques instants.</h2>
+        <p>Renseignez vos informations ci-dessous. Un clic sur "Envoyer" ouvre WhatsApp avec votre commande déjà prête, pour que nous puissions confirmer la livraison rapidement.</p>
+      </div>
+      <form class="order-form" id="orderForm">
+        <div class="field">
+          <label for="f-name">Nom complet</label>
+          <input type="text" id="f-name" name="name" required placeholder="Ex : Jean Mukendi">
+        </div>
+        <div class="field">
+          <label for="f-phone">Numéro de téléphone / WhatsApp</label>
+          <input type="tel" id="f-phone" name="phone" required placeholder="Ex : 08X XXX XXXX">
+        </div>
+        <div class="field field-full">
+          <label>Ville</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="city" value="Kinshasa" checked>
+              <span>Kinshasa</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="city" value="Kindu">
+              <span>Kindu</span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-commune">Commune</label>
+          <input type="text" id="f-commune" name="commune" required placeholder="Ex : Gombe">
+        </div>
+        <div class="field">
+          <label for="f-quartier">Quartier</label>
+          <input type="text" id="f-quartier" name="quartier" required placeholder="Ex : Socimat">
+        </div>
+        <div class="field field-full">
+          <label for="f-avenue">Avenue et numéro</label>
+          <input type="text" id="f-avenue" name="avenue" required placeholder="Ex : Avenue de la Paix, n°12">
+        </div>
+        <div class="field field-full">
+          <label for="f-format">Format souhaité &amp; quantité</label>
+          <textarea id="f-format" name="format" required placeholder="Ex : 1 fontaine de 18,5L et 2 bidons de 5L"></textarea>
+        </div>
+        <button type="submit" class="btn btn-outline">Envoyer ma commande via WhatsApp</button>
+        <span class="order-note">Vous serez redirigé vers WhatsApp pour finaliser votre commande avec notre équipe.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo-white.png" alt="Delico">
+        <p>Oyo nde mayi ya Bien. L'eau de source embouteillée en République Démocratique du Congo, pour le bien-être de chaque foyer.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <a href="#produit">Nos formats</a>
+        <a href="#offres">Offres du moment</a>
+        <a href="#qualite">Notre qualité</a>
+        <a href="#commande">Commander</a>
+      </div>
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <a href="#engagement">Notre engagement</a>
+        <a href="#">Carrières</a>
+        <a href="#">Presse</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">Kinshasa, RDC</a>
+        <a href="#">contact@delico.cd</a>
+        <a href="tel:+243997440830">+243 997 440 830</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Delico. Tous droits réservés.</span>
+      <span>Conditions d'utilisation · Confidentialité</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  function updateHeaderScrollState() {
+    const isSmallScreen = window.innerWidth <= 960;
+    header.classList.toggle('scrolled', window.scrollY > (isSmallScreen ? 0 : 40));
+    header.classList.toggle('nav-collapsed', window.scrollY > (isSmallScreen ? 10 : 100));
+  }
+  window.addEventListener('scroll', updateHeaderScrollState);
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  function setMenuOpen(isOpen) {
+    mobileNav.classList.toggle('open', isOpen);
+    menuToggle.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+    if (isOpen) {
+      header.classList.add('scrolled', 'nav-collapsed');
+    } else {
+      updateHeaderScrollState();
+    }
+  }
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(!mobileNav.classList.contains('open'));
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  const testiAudio = document.getElementById('testiAudio');
+  if (testiAudio) {
+    const audioToggle = document.getElementById('audioToggle');
+    const audioTrack = document.getElementById('audioTrack');
+    const audioProgress = document.getElementById('audioProgress');
+    const audioCurrent = document.getElementById('audioCurrent');
+    const audioDuration = document.getElementById('audioDuration');
+    const iconPlay = audioToggle.querySelector('.icon-play');
+    const iconPause = audioToggle.querySelector('.icon-pause');
+    const iconSpinner = audioToggle.querySelector('.icon-spinner');
+
+    const formatTime = s => {
+      if (!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60).toString().padStart(2, '0');
+      return `${m}:${sec}`;
+    };
+
+    const testiAudioBox = document.querySelector('.testi-audio');
+    let buffering = false;
+    function renderAudioIcon() {
+      iconPlay.style.display = 'none';
+      iconPause.style.display = 'none';
+      iconSpinner.style.display = 'none';
+      if (buffering) {
+        iconSpinner.style.display = 'block';
+      } else if (testiAudio.paused) {
+        iconPlay.style.display = 'block';
+      } else {
+        iconPause.style.display = 'block';
+      }
+      testiAudioBox.classList.toggle('audio-playing', !testiAudio.paused);
+    }
+
+    testiAudio.addEventListener('loadedmetadata', () => {
+      audioDuration.textContent = formatTime(testiAudio.duration);
+    });
+    testiAudio.addEventListener('timeupdate', () => {
+      audioCurrent.textContent = formatTime(testiAudio.currentTime);
+      if (testiAudio.duration) {
+        audioProgress.style.width = `${(testiAudio.currentTime / testiAudio.duration) * 100}%`;
+      }
+    });
+    // Fires whenever playback halts because the next chunk hasn't streamed in yet
+    // (initial buffering, mid-playback stall, or a seek into an unloaded part).
+    testiAudio.addEventListener('waiting', () => {
+      buffering = true;
+      renderAudioIcon();
+    });
+    // Fires once enough of the next chunk has streamed in for playback to resume.
+    testiAudio.addEventListener('playing', () => {
+      buffering = false;
+      renderAudioIcon();
+    });
+    testiAudio.addEventListener('pause', () => {
+      if (!buffering) renderAudioIcon();
+    });
+    testiAudio.addEventListener('ended', () => {
+      buffering = false;
+      audioProgress.style.width = '0%';
+      renderAudioIcon();
+    });
+    audioToggle.addEventListener('click', () => {
+      if (testiAudio.paused) {
+        if (testiAudio.readyState < 3) {
+          buffering = true;
+          renderAudioIcon();
+        }
+        testiAudio.play().catch(() => {
+          buffering = false;
+          renderAudioIcon();
+        });
+      } else {
+        testiAudio.pause();
+      }
+    });
+    audioTrack.addEventListener('click', e => {
+      const rect = audioTrack.getBoundingClientRect();
+      const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      if (testiAudio.duration) {
+        // Seeking triggers the browser to stream that part of the file first;
+        // 'waiting' fires automatically if it isn't buffered yet.
+        testiAudio.currentTime = pct * testiAudio.duration;
+      }
+    });
+
+    const audioOverlay = document.getElementById('audioOverlay');
+    const testiAudioHome = document.createComment('testi-audio-anchor');
+    testiAudioBox.parentNode.insertBefore(testiAudioHome, testiAudioBox);
+    function openAudioOverlay() {
+      // Move the box out to <body> so its z-index isn't trapped inside
+      // .testimonials' own stacking context (which would put it below the overlay).
+      document.body.appendChild(testiAudioBox);
+      testiAudioBox.classList.add('audio-active');
+      audioOverlay.classList.add('active');
+      document.body.classList.add('audio-modal-open');
+    }
+    function closeAudioOverlay() {
+      testiAudio.pause();
+      buffering = false;
+      renderAudioIcon();
+      testiAudioBox.classList.remove('audio-active');
+      audioOverlay.classList.remove('active');
+      document.body.classList.remove('audio-modal-open');
+      testiAudioHome.parentNode.insertBefore(testiAudioBox, testiAudioHome.nextSibling);
+    }
+    testiAudio.addEventListener('play', openAudioOverlay);
+    audioOverlay.addEventListener('click', closeAudioOverlay);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && audioOverlay.classList.contains('active')) closeAudioOverlay();
+    });
+  }
+
+  const navLinks = document.querySelectorAll('nav.links a');
+  const navIndicator = document.getElementById('navIndicator');
+  const navList = document.querySelector('nav.links');
+  navLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+      navIndicator.style.left = link.offsetLeft + 'px';
+      navIndicator.style.width = link.offsetWidth + 'px';
+      navIndicator.classList.add('on');
+    });
+  });
+  navList.addEventListener('mouseleave', () => {
+    navIndicator.classList.remove('on');
+  });
+
+  const heroSlides = document.querySelectorAll('#heroSlides .hero-slide');
+  if (heroSlides.length > 1) {
+    let heroSlideIndex = 0;
+    setInterval(() => {
+      heroSlides[heroSlideIndex].classList.remove('active');
+      heroSlideIndex = (heroSlideIndex + 1) % heroSlides.length;
+      heroSlides[heroSlideIndex].classList.add('active');
+    }, 4500);
+  }
+
+  const catalogueTrack = document.getElementById('catalogueTrack');
+  const cataloguePrev = document.getElementById('cataloguePrev');
+  const catalogueNext = document.getElementById('catalogueNext');
+  if (catalogueTrack && cataloguePrev && catalogueNext) {
+    const scrollByCard = (dir) => {
+      const card = catalogueTrack.querySelector('.catalogue-card');
+      const gap = 20;
+      const step = card ? card.getBoundingClientRect().width + gap : 240;
+      catalogueTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
+    cataloguePrev.addEventListener('click', () => scrollByCard(-1));
+    catalogueNext.addEventListener('click', () => scrollByCard(1));
+  }
+
+  const orderForm = document.getElementById('orderForm');
+  if (orderForm) {
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(orderForm);
+      const message = [
+        'Bonjour Delico, je souhaite passer une commande.',
+        '',
+        `Nom complet : ${data.get('name')}`,
+        `Téléphone / WhatsApp : ${data.get('phone')}`,
+        `Ville : ${data.get('city')}`,
+        `Commune : ${data.get('commune')}`,
+        `Quartier : ${data.get('quartier')}`,
+        `Avenue et numéro : ${data.get('avenue')}`,
+        `Format souhaité & quantité : ${data.get('format')}`
+      ].join('\n');
+      const url = `https://wa.me/243997440830?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const catalogueSection = document.querySelector('.catalogue');
+  if (catalogueSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const catalogueItems = [
+      { el: document.getElementById('catalogueHeadText'), offset: 0 },
+      { el: document.querySelector('.catalogue-nav'), offset: 0.03 },
+      ...Array.from(document.querySelectorAll('.catalogue-reveal-card')).map((el, i) => ({ el, offset: 0.06 + i * 0.09 }))
+    ].filter(item => item.el);
+
+    const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+    const easeOutBack = x => {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+    let ticking = false;
+
+    function applyCatalogueReveal() {
+      ticking = false;
+      const rect = catalogueSection.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const startY = vh * 1.05;
+      const endY = vh * 0.12;
+      const raw = clamp01((startY - rect.top) / (startY - endY));
+      catalogueItems.forEach(({ el, offset }) => {
+        const rawP = clamp01((raw - offset) / (1 - offset));
+        const isCard = el.classList.contains('catalogue-reveal-card');
+        const opacityP = easeOutCubic(rawP);
+        const motionP = isCard ? easeOutBack(rawP) : easeOutCubic(rawP);
+        el.style.opacity = opacityP;
+        el.style.filter = `blur(${(1 - opacityP) * (isCard ? 10 : 6)}px)`;
+        el.style.transform = isCard
+          ? `translateY(${(1 - motionP) * 80}px) scale(${0.88 + motionP * 0.12}) rotate(${(1 - motionP) * -2}deg)`
+          : `translateY(${(1 - motionP) * 56}px)`;
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(applyCatalogueReveal);
+      }
+    }, { passive: true });
+    applyCatalogueReveal();
+  }
+
+  const processRunway = document.getElementById('processRunway');
+  if (processRunway && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const piEyebrow = document.querySelector('.process-intro-eyebrow');
+    const piTitle = document.querySelector('.process-intro-title');
+    const piLede = document.querySelector('.process-intro-lede');
+    const stepEls = Array.from(document.querySelectorAll('.process-step')).map(el => ({
+      title: el.querySelector('.step-title'),
+      copy: el.querySelector('.step-copy')
+    }));
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    const ease = x => x * x * (3 - 2 * x);
+    const easeOutBack = x => {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+    const lerpColor = (c1, c2, t) => {
+      const p1 = parseInt(c1.slice(1), 16), p2 = parseInt(c2.slice(1), 16);
+      const r = Math.round(lerp((p1 >> 16) & 255, (p2 >> 16) & 255, t));
+      const g = Math.round(lerp((p1 >> 8) & 255, (p2 >> 8) & 255, t));
+      const b = Math.round(lerp(p1 & 255, p2 & 255, t));
+      return `rgb(${r},${g},${b})`;
+    };
+
+    let cursor = 0;
+    const seg = dur => { const range = [cursor, cursor + dur]; cursor += dur; return range; };
+    const rawP = (t, [s, e]) => clamp01((t - s) / (e - s));
+    const localP = (t, [s, e]) => ease(rawP(t, [s, e]));
+
+    const eyebrowEnter = seg(0.45);
+    const eyebrowShrink = seg(0.45);
+    const titleEnter = seg(0.45);
+    const titleShrink = seg(0.45);
+    const ledeEnter = seg(0.40);
+    seg(0.40); // head hold
+    const headExit = seg(0.40);
+    const stepPhases = [0, 1, 2].map((_, i) => {
+      const enter = seg(0.45);
+      seg(0.55); // step hold
+      const exit = i < 2 ? seg(0.40) : null; // last step stays in and scrolls away with the section
+      return { enter, exit };
+    });
+    const TOTAL_VH = cursor;
+    const cornersInRange = [0, eyebrowShrink[1]];
+
+    const INK = '#0b1730';
+    const AZURE = '#0c5bfe';
+
+    const isSmallScreen = window.innerWidth <= 960;
+    const CORNER_CONFIG = isSmallScreen
+      ? {
+          tl: { x: 0, y: -170, rot: -4 },
+          br: { x: 0, y: 170, rot: 4 }
+        }
+      : {
+          tl: { x: -170, y: -130, rot: -6 },
+          tr: { x: 170, y: -130, rot: 6 },
+          bl: { x: -170, y: 130, rot: 6 },
+          br: { x: 170, y: 130, rot: -6 }
+        };
+    const cornerItems = Array.from(document.querySelectorAll('.process-corner'))
+      .map(el => {
+        const key = ['tl', 'tr', 'bl', 'br'].find(k => el.classList.contains('corner-' + k));
+        return { el, cfg: CORNER_CONFIG[key] };
+      })
+      .filter(item => item.cfg);
+
+    function measureNatural(el) {
+      const prev = el.style.transform;
+      el.style.transform = 'none';
+      const w = el.getBoundingClientRect().width;
+      el.style.transform = prev;
+      return w || 1;
+    }
+
+    let EYEBROW_BIG, TITLE_BIG;
+    function computeBigScales() {
+      const maxW = window.innerWidth * 0.86;
+      EYEBROW_BIG = Math.max(2.2, Math.min(8.5, maxW / measureNatural(piEyebrow)));
+      TITLE_BIG = Math.max(1.15, Math.min(1.85, maxW / measureNatural(piTitle)));
+    }
+    computeBigScales();
+
+    function setRunwayHeight() {
+      processRunway.style.height = `${(TOTAL_VH + 1) * window.innerHeight}px`;
+    }
+    setRunwayHeight();
+
+    let ticking2 = false;
+
+    function applyProcessScroll() {
+      ticking2 = false;
+      const rect = processRunway.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const t = Math.max(0, Math.min(TOTAL_VH, -rect.top / vh));
+
+      const pEyebrowEnter = localP(t, eyebrowEnter);
+      const pEyebrowShrink = localP(t, eyebrowShrink);
+      const pTitleEnter = localP(t, titleEnter);
+      const pTitleShrink = localP(t, titleShrink);
+      const pLedeEnter = localP(t, ledeEnter);
+      const pHeadExit = localP(t, headExit);
+      const headExitShift = pHeadExit * -60;
+
+      const eyebrowScale = lerp(EYEBROW_BIG, 1, pEyebrowShrink);
+      piEyebrow.style.opacity = pEyebrowEnter * (1 - pHeadExit);
+      piEyebrow.style.color = lerpColor(INK, AZURE, pEyebrowShrink);
+      piEyebrow.style.transform = `translateY(${(1 - pEyebrowEnter) * 140 + headExitShift}px) scale(${eyebrowScale})`;
+
+      const titleScale = lerp(TITLE_BIG, 1, pTitleShrink);
+      piTitle.style.opacity = pTitleEnter * (1 - pHeadExit);
+      piTitle.style.transform = `translateY(${(1 - pTitleEnter) * 140 + headExitShift}px) scale(${titleScale})`;
+
+      piLede.style.opacity = pLedeEnter * (1 - pHeadExit);
+      piLede.style.transform = `translateY(${(1 - pLedeEnter) * 80 + headExitShift}px)`;
+
+      stepPhases.forEach(({ enter, exit }, i) => {
+        const pEnter = localP(t, enter);
+        const pExit = exit ? localP(t, exit) : 0;
+        const opacity = pEnter * (1 - pExit);
+        const { title, copy } = stepEls[i];
+        title.style.opacity = opacity;
+        title.style.transform = `translateX(${(1 - pEnter) * -150 + pExit * 150}px)`;
+        copy.style.opacity = opacity;
+        copy.style.transform = `translateX(${(1 - pEnter) * 150 + pExit * -150}px)`;
+      });
+
+      const pCornersIn = rawP(t, cornersInRange);
+      const cornersOpacity = ease(pCornersIn);
+      const cornersEnterP = easeOutBack(pCornersIn);
+      cornerItems.forEach(({ el, cfg }) => {
+        el.style.opacity = cornersOpacity;
+        const tx = (1 - cornersEnterP) * cfg.x;
+        const ty = (1 - cornersEnterP) * cfg.y;
+        const rot = cfg.rot + (1 - cornersEnterP) * (cfg.rot > 0 ? 22 : -22);
+        el.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg)`;
+      });
+
+      header.classList.toggle('nav-hidden', t > 0.05 && t < TOTAL_VH - 0.15);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking2) {
+        ticking2 = true;
+        requestAnimationFrame(applyProcessScroll);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      computeBigScales();
+      setRunwayHeight();
+      applyProcessScroll();
+    });
+    applyProcessScroll();
+  }
+</script>
+
+</body>
+</html>
